@@ -13,6 +13,12 @@ public class LeaderElection implements Watcher {
         LeaderElection leaderElection = new LeaderElection();
         leaderElection.connectToZookeeper();
         leaderElection.run();
+        leaderElection.close();
+        System.out.println("Successfully Closed");
+    }
+
+    private void close() throws InterruptedException {
+        this.zooKeeper.close();
     }
 
     public void connectToZookeeper() throws IOException {
@@ -31,7 +37,15 @@ public class LeaderElection implements Watcher {
             case None:
                 if (watchedEvent.getState() == Event.KeeperState.SyncConnected) {
                     System.out.println("Successfully connected to Zookeeper");
+                } else {
+                    synchronized (zooKeeper) {
+                        System.out.println("Disconnected");
+                        zooKeeper.notifyAll();
+                    }
+
                 }
+//            case NodeCreated:
+//                if (watchedEvent.getState() == )
         }
     }
 }
