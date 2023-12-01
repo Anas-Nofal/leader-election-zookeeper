@@ -6,6 +6,7 @@
 * Zookeeper Server and Client
 * Zookeeper Client Threading Model & Zookeeper Java API
 * Leader Election Implementation
+* Watchers, Triggers and Introduction to Failure Detection
 
 
 *Useful links*
