@@ -33,7 +33,7 @@ public class LeaderElection implements Watcher {
     }
 
     public void electLeader() throws InterruptedException, KeeperException {
-        List<String> children = zooKeeper.getChildren(ELECTION_NAMESPACE, false);
+        List<String> children = zooKeeper.getChildren(ELECTION_NAMESPACE, this);
 
         Collections.sort(children);
         String smallestChild = children.get(0); //the first element
@@ -73,6 +73,15 @@ public class LeaderElection implements Watcher {
                     }
                 } else if (watchedEvent.getState() == Event.KeeperState.Closed) {
                     System.out.println("Closed Successfully");
+                }
+            case NodeChildrenChanged:
+                try {
+                    electLeader();
+                    System.out.println(ELECTION_NAMESPACE + " NodeChildrenChanged");
+                } catch (InterruptedException e) {
+                    throw new RuntimeException(e);
+                } catch (KeeperException e) {
+                    throw new RuntimeException(e);
                 }
 
         }
