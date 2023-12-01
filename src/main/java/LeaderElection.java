@@ -1,4 +1,5 @@
 import org.apache.zookeeper.*;
+import org.apache.zookeeper.data.Stat;
 
 import java.io.IOException;
 import java.util.Collections;
@@ -65,16 +66,15 @@ public class LeaderElection implements Watcher {
             case None:
                 if (watchedEvent.getState() == Event.KeeperState.SyncConnected) {
                     System.out.println("Successfully connected to Zookeeper");
-                } else {
+                } else if (watchedEvent.getState() == Event.KeeperState.Disconnected) {
                     synchronized (zooKeeper) {
-                        System.out.println("Disconnected");
+                        System.out.println("Disconnected from Zookeeper");
                         zooKeeper.notifyAll();
                     }
-
+                } else if (watchedEvent.getState() == Event.KeeperState.Closed) {
+                    System.out.println("Closed Successfully");
                 }
-                break;
-//            case NodeCreated:
-//                if (watchedEvent.getState() == )
+
         }
     }
 }
