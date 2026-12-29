@@ -74,6 +74,7 @@ public class LeaderElection implements Watcher {
                 } else if (watchedEvent.getState() == Event.KeeperState.Closed) {
                     System.out.println("Closed Successfully");
                 }
+                break;
             case NodeChildrenChanged:
                 try {
                     electLeader();

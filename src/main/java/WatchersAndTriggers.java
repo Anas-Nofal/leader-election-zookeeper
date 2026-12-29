@@ -80,6 +80,7 @@ public class WatchersAndTriggers implements Watcher {
                 System.out.println(TargetZnode + " ChildrenChanged");
                 break;
         }
+
         try {
             testWatcher();
         } catch (InterruptedException e) {
